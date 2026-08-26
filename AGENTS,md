@@ -1,0 +1,61 @@
+# AGENTS.md
+
+## Project
+
+* This is a single Flutter application (`matchinetest` package name), not a monorepo.
+* App entrypoint: `lib/main.dart`.
+* State is wired at the app root with `MultiBlocProvider`. The root Cubits are:
+
+  * `MarketCubit`
+  * `WatchlistCubit`
+  * `PortfolioCubit`
+  * `NavCubit`
+* `WatchlistCubit` and `PortfolioCubit` must be initialized with `..load()` when provided; they restore persisted state.
+* Market data is local/mock; the app does not require backend credentials.
+* Persistent app state uses `shared_preferences`.
+
+## Commands
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+Run a specific test file:
+
+```bash
+flutter test test/<file_name>_test.dart
+```
+
+Run on a specific connected device:
+
+```bash
+flutter devices
+flutter run -d <device-id>
+```
+
+Build the Android release APK:
+
+```bash
+flutter build apk --release
+```
+
+The release APK is produced at:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+## Validation
+
+* Run `flutter analyze` before considering Dart/Flutter changes complete.
+* Run the focused test file when changing tested behavior; use `flutter test` when practical.
+* The analyzer excludes generated/platform directories (`build`, `android`, `ios`, `web`, `windows`, `macos`, `linux`). Do not treat those exclusions as evidence that application code is lint-free.
+
+## State-management guardrails
+
+* Preserve the existing Cubit/BLoC architecture instead of introducing a second state-management pattern.
+* When changing watchlists or portfolio state, check persistence behavior as well as in-memory UI behavior; these features are expected to survive app restarts.
+* Do not assume an external market API exists: the current market feed is generated locally.
