@@ -14,6 +14,7 @@ import 'package:matchinetest/presentation/screens/home_screen.dart';
 
 void main() => runApp(const TradeDeskApp());
 
+
 class TradeDeskApp extends StatelessWidget {
   const TradeDeskApp({super.key});
 
@@ -21,7 +22,7 @@ class TradeDeskApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // MarketCubit starts the feed and owns one SymbolCubit per stock
+        // MarketCubit starts the feed and owns and one SymbolCubit per stock
         BlocProvider(create: (_) => MarketCubit()),
 
         // WatchlistCubit loads persisted watchlists on creation
